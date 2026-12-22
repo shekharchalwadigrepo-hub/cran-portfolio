@@ -1,4 +1,4 @@
-# Shekhar Chalwadi — CRAN Packages
+# Shekhar Eranna Chalwadi — CRAN Packages
 
 A simple personal site showcasing my open-source R packages published on CRAN.
 
