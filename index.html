@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shekhar Chalwadi | CRAN Packages</title>
+  <meta name="description" content="Open-source R packages by Shekhar Chalwadi for clinical research, regulatory submissions, CDISC Define-XML, LLM chat interfaces, and FDA study-data validation.">
+  <meta name="author" content="Shekhar Chalwadi">
+
+  <!-- Open Graph / Social sharing -->
+  <meta property="og:title" content="Shekhar Chalwadi | CRAN Packages">
+  <meta property="og:description" content="Open-source R packages for clinical research, regulatory submissions, and modern data workflows.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shekharchalwadigrepo-hub.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shekhar Chalwadi | CRAN Packages">
+  <meta name="twitter:description" content="Open-source R packages for clinical research and regulatory work.">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    :root {
+      --primary: #0b1220;
+      --accent: #38bdf8;
+      --accent2: #a78bfa;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #0b1220 0%, #1e40af 40%, #38bdf8 100%);
+      color: white;
+      padding: 5.5rem 2rem 4.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 80%, rgba(167,139,250,0.25), transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(56,189,248,0.2), transparent 50%);
+      pointer-events: none;
+    }
+    header h1 { font-size: 3.2rem; font-weight: 800; margin-bottom: 0.75rem; letter-spacing: -1px; position: relative; }
+    header p { font-size: 1.35rem; opacity: 0.95; max-width: 740px; margin: 0 auto; position: relative; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+    h2 { text-align: center; font-size: 2.1rem; margin-bottom: 2.75rem; color: var(--primary); font-weight: 700; }
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 2rem;
+      align-items: start;
+    }
+    .package-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      box-shadow: 0 12px 30px -8px rgba(15,23,42,0.12), 0 4px 12px -4px rgba(15,23,42,0.06);
+      padding: 1.85rem;
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease;
+      border: 1px solid rgba(226,232,240,0.8);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      min-height: 340px;
+    }
+    .package-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa);
+    }
+    .package-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 24px 48px -12px rgba(15,23,42,0.18);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+    .icon-trialfigs { background: #dbeafe; }
+    .icon-definecore { background: #ede9fe; }
+    .icon-clinChat { background: #d1fae5; }
+    .icon-chatcache { background: #ffedd5; }
+    .icon-clinRval { background: #ffe4e6; }
+    .icon-openstudyval { background: #e0f2fe; }
+    .package-card h3 {
+      font-size: 1.55rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .meta span {
+      background: #f1f5f9;
+      padding: 0.25rem 0.7rem;
+      border-radius: 9999px;
+      font-weight: 500;
+    }
+    .package-card p { flex-grow: 1; margin-bottom: 1.25rem; color: #334155; }
+    .details {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s ease;
+      margin-bottom: 0.75rem;
+    }
+    .package-card.expanded .details { max-height: 500px; }
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem 1.1rem;
+      border-radius: 10px;
+      font-family: 'SF Mono', Monaco, 'Cascadia Code', Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      margin-top: 0.75rem;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .links { display: flex; gap: 0.75rem; margin-top: auto; }
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: #0284c7; }
+    .btn-secondary { background: #f1f5f9; color: var(--primary); }
+    .btn-secondary:hover { background: #e2e8f0; }
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+      background: white;
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .hint { text-align: center; color: var(--muted); font-size: 0.95rem; margin-top: 2rem; }
+    .expand-hint {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      pointer-events: none;
+      background: #f8fafc;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+    }
+    @media (max-width: 640px) {
+      header h1 { font-size: 2.3rem; }
+      .packages-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Shekhar Chalwadi</h1>
+    <p>Open-source R packages for clinical research, regulatory submissions, and modern data workflows on CRAN.</p>
+  </header>
+
+  <main class="container">
+    <h2>My CRAN Packages</h2>
+    <div class="packages-grid">
+
+      <div class="package-card">
+        <span class="expand-hint">Click to expand</span>
+        <div class="card-header">
+          <div class="icon icon-trialfigs">📊</div>
+          <h3>trialfigs</h3>
+        </div>
+        <div class="meta">
+          <span>v0.1.0</span>
+          <span>MIT</span>
+        </div>
+        <p>Builds submission-style efficacy and safety figures for clinical review packages. Includes therapeutic-area simulators (Oncology with KM, waterfalls, swimmer & spider plots; CV, Endocrine, etc.) and shared safety plots (AE, eDISH, lab shift, exposure) following RECIST 1.1 and FDA DILI guidance.</p>
+        <div class="details">
+          <div class="code-block">library(trialfigs)
+
+# Example: Oncology Kaplan-Meier curve
+plot_km(data = sim_oncology(), 
+        time = "AVAL", 
+        event = "CNSR")
+
+# Waterfall plot
+plot_waterfall(data = sim_oncology())</div>
+        </div>
+        <div class="links">
+          <a href="https://cran.r-project.org/package=trialfigs" class="btn btn-primary" target="_blank">CRAN</a>
+          <a href="https://github.com/shekharchalwadigrepo-hub/trialfigs" class="btn btn-secondary" target="_blank">GitHub</a>
+        </div>
+      </div>
+
+      <div class="package-card">
+        <span class="expand-hint">Click to expand</span>
+        <div class="card-header">
+          <div class="icon icon-definecore">📄</div>
+          <h3>definecore</h3>
+        </div>
+        <div class="meta">
+          <span>v0.1.1</span>
+          <span>MIT</span>
+        </div>
+        <p>Generates CDISC Define-XML (v2.0 and 2.1) documents from metacore metadata objects. Maps datasets, variables, codelists, and derivations into an ODM-based structure ready for regulatory review. Integrates with the pharmaverse metacore ecosystem.</p>
+        <div class="details">
+          <div class="code-block">library(definecore)
+library(metacore)
+
+load(metacore_example("pilot_ADaM.rda"))
+
+write_define_xml(
+  metacore,
+  file = "define.xml",
+  define_version = "2.1",
+  study_name = "CDISCPILOT01"
+)</div>
+        </div>
+        <div class="links">
+          <a href="https://cran.r-project.org/package=definecore" class="btn btn-primary" target="_blank">CRAN</a>
+          <a href="https://github.com/shekharchalwadigrepo-hub/definecore" class="btn btn-secondary" target="_blank">GitHub</a>
+        </div>
+      </div>
+
+      <div class="package-card">
+        <span class="expand-hint">Click to expand</span>
+        <div class="card-header">
+          <div class="icon icon-clinChat">💬</div>
+          <h3>clinChat</h3>
+        </div>
+        <div class="meta">
+          <span>v0.2.0</span>
+          <span>MIT</span>
+        </div>
+        <p>Conversational interfaces for clinical data using large language models. Privacy-first Shiny apps built on ellmer and shinychat — your data stays local; the model only sees controlled summaries and tool results. Ready-to-use chat UIs for exploration, summarization, and querying.</p>
+        <div class="details">
+          <div class="code-block">library(clinChat)
+
+chat <- create_clinical_chat(
+  data = adsl,
+  provider = "ollama",   # or "openai"
+  model = "llama3.2"
+)
+
+# Launch the Shiny chat app
+launch_clinical_chat(chat)</div>
+        </div>
+        <div class="links">
+          <a href="https://cran.r-project.org/package=clinChat" class="btn btn-primary" target="_blank">CRAN</a>
+          <a href="https://github.com/shekharchalwadigrepo-hub/clinChat" class="btn btn-secondary" target="_blank">GitHub</a>
+        </div>
+      </div>
+
+      <div class="package-card">
+        <span class="expand-hint">Click to expand</span>
+        <div class="card-header">
+          <div class="icon icon-chatcache">💾</div>
+          <h3>chatcache</h3>
+        </div>
+        <div class="meta">
+          <span>v0.1.0</span>
+          <span>MIT</span>
+        </div>
+        <p>Persistent SQLite-based cache for ellmer and shinychat LLM interactions. Stores prompts and responses to reduce API costs and latency for identical or similar queries across sessions and users.</p>
+        <div class="details">
+          <div class="code-block">library(chatcache)
+library(ellmer)
+
+chatcache_init()
+
+chat <- chat_openai(system_prompt = "Be concise.")
+
+# First call hits the API and caches
+answer <- cached_chat(chat, "Summarize adverse events")
+
+# Second call returns instantly from cache
+answer <- cached_chat(chat, "Summarize adverse events")</div>
+        </div>
+        <div class="links">
+          <a href="https://cran.r-project.org/package=chatcache" class="btn btn-primary" target="_blank">CRAN</a>
+          <a href="https://github.com/shekharchalwadigrepo-hub/chatcache" class="btn btn-secondary" target="_blank">GitHub</a>
+        </div>
+      </div>
+
+      <div class="package-card">
+        <span class="expand-hint">Click to expand</span>
+        <div class="card-header">
+          <div class="icon icon-clinRval">🛡️</div>
+          <h3>clinRval</h3>
+        </div>
+        <div class="meta">
+          <span>v0.1.2</span>
+          <span>MIT</span>
+        </div>
+        <p>Risk-based validation of R environments, packages, and analysis programs in clinical trials. Helps generate evidence for FDA 21 CFR Part 11 and ICH E6 (GCP). Includes environment capture, accuracy checks, and report helpers.</p>
+        <div class="details">
+          <div class="code-block">library(clinRval)
+
+# Capture environment for IQ
+env <- capture_environment()
+
+# Run reference accuracy tests
+results <- run_clinical_tests()
+
+# Generate validation report
+write_validation_report(env, results)</div>
+        </div>
+        <div class="links">
+          <a href="https://cran.r-project.org/package=clinRval" class="btn btn-primary" target="_blank">CRAN</a>
+          <a href="https://github.com/shekharchalwadigrepo-hub/clinRval" class="btn btn-secondary" target="_blank">GitHub</a>
+        </div>
+      </div>
+
+      <div class="package-card">
+        <span class="expand-hint">Click to expand</span>
+        <div class="card-header">
+          <div class="icon icon-openstudyval">✅</div>
+          <h3>openstudyval</h3>
+        </div>
+        <div class="meta">
+          <span>v0.1.1</span>
+          <span>MIT</span>
+        </div>
+        <p>Open-source validator for FDA study-data submissions. Checks against technical-rejection criteria, SAS XPORT constraints, and extensible SDTM/SEND/ADaM structural rules. Reads CSV/RDS/XPT, optional define.xml check, and produces HTML/CSV reports. Independent of Pinnacle 21 or FDA.</p>
+        <div class="details">
+          <div class="code-block">library(openstudyval)
+
+report <- validate_submission(
+  example_study("sdtm"),
+  standard = "SDTM"
+)
+
+summary(report)
+
+# Write HTML report
+write_validation_report(report, "validation-report.html")</div>
+        </div>
+        <div class="links">
+          <a href="https://cran.r-project.org/package=openstudyval" class="btn btn-primary" target="_blank">CRAN</a>
+          <a href="https://github.com/shekharchalwadigrepo-hub/openstudyval" class="btn btn-secondary" target="_blank">GitHub</a>
+        </div>
+      </div>
+
+    </div>
+    <p class="hint">Click any card to expand a short code example.</p>
+  </main>
+
+  <footer>
+    <p style="font-size: 1.05rem; margin-bottom: 0.5rem;">
+      Maintained by <strong>Shekhar Chalwadi</strong>
+    </p>
+    <p>
+      <a href="https://github.com/shekharchalwadigrepo-hub" target="_blank">GitHub</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:skrchalwadicg@gmail.com">Email</a>
+    </p>
+    <p style="margin-top: 1rem; font-size: 0.85rem; color: #94a3b8;">
+      All packages are open-source under the MIT License and available on CRAN.
+    </p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.package-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        card.classList.toggle('expanded');
+      });
+    });
+  </script>
+</body>
+</html>
