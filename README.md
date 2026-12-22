@@ -1,5 +1,7 @@
 # Shekhar Eranna Chalwadi — CRAN Packages
 
+**Live site:** [Shekhar Eranna Chalwadi | CRAN Packages](https://shekharchalwadigrepo-hub.github.io/cran-portfolio/)
+
 A simple personal site showcasing my open-source R packages published on CRAN.
 
 These packages focus on clinical research, regulatory submissions, CDISC standards, and modern LLM-assisted workflows.
